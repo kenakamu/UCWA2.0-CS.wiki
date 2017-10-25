@@ -9,4 +9,7 @@ You can also implement lazy loading patterns, static references and dispose the 
 See the [TestClient](https://github.com/kenakamu/UCWA2.0-CS/tree/master/UCWASDK/TestClient) how it uses the library.
 
 # Authentication sequence
-TODO: document caching aspect of auth library
+Because the Skype for Business infrastructure is composed of multiple sub servers/services, **the product group chose to expose those as different OAuth resources**.  
+This means any client library needs to go through multiple rounds of **authentication/authorization to get a token for the different resources**.  
+This can have an **important performance impact if tokens are not cached** (and revalidated before usage) per resource. This is **something ADAL/MSAL does by default for you**, so it is ok to call the AcquireTokenAsync multiple times for the same resources.  
+If you're not using ADAL/MSAL you should check the authentication library you're leveraging has the same behavior and implement it if it is absent.
